@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForteSync - Student Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h2>ForteSync</h2>
+            </div>
+
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="expensetracker.html" class="nav-item ">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Expense Tracker</span>
+                </a>
+                <a href="timetable.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Timetable & Planner</span>
+                </a>
+                <a href="roadmap.html" class="nav-item ">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>AI Roadmap</span>
+                </a>
+                <a href="gpa.html" class="nav-item ">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>GPA Calculator</span>
+                </a>
+            </nav>
+
+
+            <button class="btn-primary create-task-btn">
+                <i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Create New Task
+            </button>
+
+            <div class="career-goal-widget mt-auto">
+                <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="goal-info">
+                    <span class="goal-label">Target:</span>
+                    <strong class="goal-title">AI/Machine Learning Engineer</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+<div class="header-right">
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button class="icon-btn" title="View Notifications"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn" id="quick-admin-btn" title="Owner Portal"><i
+                            class="fa-solid fa-shield-halved"></i></button>
+                    <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+
+                    <div class="user-profile" id="edit-profile-btn" title="View Profile & Stats"
+                        style="cursor: pointer; padding: 4px 12px 4px 8px; border-radius: 8px; transition: background 0.2s; display: flex; align-items: center; gap: 12px;">
+                        <div class="user-info" style="text-align: right;">
+                            <span class="user-name">Alex Johnson</span>
+                            <div style="display: flex; align-items: center; gap: 6px; justify-content: flex-end; margin-top: 2px;">
+                                <span style="font-size: 10px; font-weight: 700; background: var(--accent-purple); color: white; padding: 2px 6px; border-radius: 4px;" id="user-level-badge">Lv. 1</span>
+                                <span style="font-size: 11px; color: var(--text-muted);" id="user-xp-text">0 / 100 XP</span>
+                            </div>
+                        </div>
+                        <div style="position: relative;">
+                            <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="avatar user-avatar"
+                                style="border: 2px solid var(--accent-purple); width: 40px; height: 40px;">
+                            <div id="xp-progress-ring" style="position: absolute; top: -4px; left: -4px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--accent-yellow); border-right-color: var(--accent-yellow); transform: rotate(-45deg); transition: 0.3s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scrollable">
+                <section id="view-dashboard" class="view-section active">
+                    <div class="welcome-section">
+                        <h1 id="greeting-text">Welcome back, Alex!</h1>
+                        <p><span id="weather-display" style="margin-right: 8px; color: var(--accent-blue); font-weight: 500;"></span> <span id="current-date-display">Monday, October 23</span> — <span class="highlight"
+                                id="deadline-count">3 deadlines</span> approaching this week.</p>
+                    </div>
+
+                    <div class="notice-board">
+                        <div class="notice-label"><i class="fa-solid fa-bullhorn"></i></div>
+                        <marquee behavior="scroll" direction="left" class="notice-text">
+                            🔥 JEE 2026 result is out! Check your score now! • Registration for Spring 2026 opens next
+                            week! • Guest Lecture by Tech CEO this Friday at 4 PM in the Main Auditorium • Library
+                            closed for renovations on Sunday.
+                        </marquee>
+                    </div>
+
+                    <div class="dashboard-main-grid">
+                        <!-- Daily Inspiration -->
+                        <div class="widget card quote-card span-4">
+                            <div class="widget-header">
+                                <div class="widget-title"><i class="fa-solid fa-lightbulb"
+                                        style="color:var(--accent-yellow)"></i> Daily Inspiration</div>
+                                <button id="new-quote-btn" class="icon-btn-small" title="New Quote"><i
+                                        class="fa-solid fa-rotate-right"></i></button>
+                            </div>
+                            <blockquote id="quote-text">"The only way to do great work is to love what you do."
+                            </blockquote>
+                            <cite id="quote-author">- Steve Jobs</cite>
+                        </div>
+
+                        <!-- Exam Countdown -->
+                        <div class="widget card countdown-card flex-center span-4" style="position:relative;">
+                            <div style="position:absolute; top:10px; right:10px; display:flex; gap:6px;">
+                                <button id="edit-countdown-btn" class="icon-btn-small" title="Edit Countdown"><i class="fa-solid fa-pen-to-square"></i></button>
+                                <button id="delete-countdown-btn" class="icon-btn-small" title="Delete Countdown"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                            <div class="subtitle" id="countdown-label">Finals Block In</div>
+                            <div class="countdown-number" id="finals-countdown">42</div>
+                            <div class="subtitle">Days</div>
+                        </div>
+
+                        <!-- Daily Goals Checklist -->
+                        <div class="widget card daily-goals-card flex-center span-4" style="position:relative; align-items:stretch;">
+                            <div class="widget-title" style="margin-bottom:10px;"><i class="fa-solid fa-list-check"
+                                    style="color:var(--accent-red)"></i> Today's Goals</div>
+                            <div id="daily-goals-list" class="daily-goals-list"></div>
+                            <div style="display:flex; gap:6px; margin-top:10px;">
+                                <input type="text" id="new-goal-input" placeholder="Add a goal for today..." style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-app); color:var(--text-primary); font-family:inherit; font-size:13px;">
+                                <button id="add-goal-btn" class="small-btn" title="Add Goal"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Today's Schedule (Timetable & Planner teaser) -->
+                        <div class="widget card span-12">
+                            <div class="widget-header">
+                                <div class="widget-title"><i class="fa-solid fa-calendar-days" style="color:var(--accent-purple)"></i> Today's Schedule</div>
+                                <a href="timetable.html" class="view-all">Open Timetable & Planner</a>
+                            </div>
+                            <div id="today-schedule-list" class="task-list"></div>
+                        </div>
+
+                        <!-- Study Streak / Habit Tracker -->
+                        <div class="widget card span-6">
+                            <div class="widget-header">
+                                <div class="widget-title"><i class="fa-solid fa-fire" style="color:var(--accent-blue)"></i> Study Streak</div>
+                            </div>
+                            <div class="habit-tracker-body">
+                                <div class="habit-flame-block">
+                                    <div class="habit-flame"><i class="fa-solid fa-fire"></i></div>
+                                    <div class="habit-streak-num" id="habit-current-streak">0</div>
+                                    <div class="habit-streak-label">Day Streak</div>
+                                </div>
+                                <div class="habit-week-grid" id="habit-week-grid"></div>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+                                <span style="font-size:12px; color:var(--text-muted);"><span id="habit-longest-streak">0</span> day longest streak</span>
+                                <button id="habit-checkin-btn" class="small-btn">Mark Today as Studied</button>
+                            </div>
+                        </div>
+
+                        <!-- Academic Overview / Task Tracker -->
+                        <div class="widget card span-6">
+                            <div class="widget-header">
+                                <div class="widget-title">
+                                    <i class="fa-solid fa-book-open" style="color:#5c68f6;"></i> Academic Overview
+                                </div>
+                                <a href="timetable.html" class="view-all">View All Tasks</a>
+                            </div>
+                            <div class="add-task-container" style="flex-wrap:wrap; gap:8px;">
+                                <input type="text" id="new-task-input" placeholder="Task name..." style="flex:2; min-width:140px;">
+                                <input type="date" id="new-task-date" title="Due date" style="flex:1; min-width:120px; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-app); color:var(--text-primary); font-family:inherit; font-size:13px;">
+                                <input type="time" id="new-task-time" title="Due time" style="flex:0.7; min-width:100px; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-app); color:var(--text-primary); font-family:inherit; font-size:13px;">
+                                <input type="text" id="new-task-priority" placeholder="Priority (e.g. Urgent)" style="flex:1; min-width:120px; padding:8px 10px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-app); color:var(--text-primary); font-family:inherit; font-size:13px;">
+                                <button id="add-task-btn" title="Add Task"><i class="fa-solid fa-plus"></i></button>
+                            </div>
+                            <div class="task-list">
+                                <div class="task-item">
+                                    <div class="task-details">
+                                        <div class="dot red"></div>
+                                        <div>
+                                            <h4>Operating Systems Assignment</h4>
+                                            <p>Due Tomorrow, 11:59 PM</p>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span class="badge high-priority">Urgent</span>
+                                        <button class="task-delete-btn" title="Delete" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:13px; padding:4px;"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="task-details">
+                                        <div class="dot yellow"></div>
+                                        <div>
+                                            <h4>Read Ch 4: Biology</h4>
+                                            <p>Due Wednesday</p>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span class="badge medium">Moderate</span>
+                                        <button class="task-delete-btn" title="Delete" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:13px; padding:4px;"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="task-details">
+                                        <div class="dot green"></div>
+                                        <div>
+                                            <h4>Group Project Meeting</h4>
+                                            <p>Friday at 4:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span class="badge drafting">Scheduled</span>
+                                        <button class="task-delete-btn" title="Delete" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:13px; padding:4px;"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notepad -->
+                        <div class="widget card notepad-card span-12">
+                            <div class="widget-header" style="margin-bottom: 16px;">
+                                <div class="widget-title"><i class="fa-solid fa-pen"
+                                        style="color:var(--accent-blue)"></i> Quick Notes & Research</div>
+                                <div class="notepad-header-actions">
+                                    <button id="save-note-btn" class="btn-primary-small" title="Save Note">
+                                        <i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i> Save Note
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="notepad-content-grid">
+                                <!-- Left side: Note writing and dict -->
+                                <div>
+                                    <!-- Dictionary Lookup -->
+                                    <div class="dict-search-wrapper">
+                                        <input type="text" id="dict-search-input" class="dict-input" placeholder="Look up a word...">
+                                        <button id="dict-search-btn" class="dict-search-btn"><i class="fa-solid fa-book"></i></button>
+                                    </div>
+                                    <div id="dict-result" class="dict-result" style="display: none;"></div>
+
+                                    <input type="text" id="quick-note-title" class="note-title-input" placeholder="Note Title (Optional)">
+                                    <textarea id="quick-notes" class="note-textarea" placeholder="Jot down your thoughts, research, or snippets here..."></textarea>
+                                </div>
+
+                                <!-- Right side: Notes History -->
+                                <div class="notes-history-sidebar">
+                                    <div class="notes-history-header">
+                                        <span class="notes-history-title"><i class="fa-solid fa-clock-rotate-left" style="margin-right:6px;"></i> Saved Notes</span>
+                                        <select id="notes-date-filter" class="notes-date-filter" title="Filter by time">
+                                            <option value="all">All Notes</option>
+                                            <option value="3days">Last 3 Days</option>
+                                            <option value="7days">Last Week</option>
+                                        </select>
+                                    </div>
+                                    <div id="notes-history" class="notes-history-list">
+                                        <!-- Placeholder populated notes for UI showcase -->
+                                        <div class="note-history-card hoverable">
+                                            <strong>Midterm Prep Ideas</strong>
+                                            <p class="multiline">Need to review chapters 4 and 5 before Friday. Focus on the graph traversal algorithms specifically.</p>
+                                        </div>
+                                        <div class="note-history-card hoverable">
+                                            <strong>Project Links</strong>
+                                            <p class="singleline">github.com/alex/project-hub</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SpendMate -->
+                        <div class="widget card spend-mate span-12">
+                            <div class="widget-header" style="margin-bottom: -15px;">
+                                <div class="widget-title">
+                                    <i class="fa-solid fa-wallet" style="color:#22c55e;"></i> SpendMate
+                                </div>
+                            </div>
+                            <div class="date-tag" id="spendmate-month">Apr 2026</div>
+
+                            <div class="budget-section">
+                                <div class="budget-header">
+                                    <span>Income vs Spent</span>
+                                    <span class="budget-amounts"><strong id="sm-spent">0</strong> / ₹<span id="sm-budget-total">0</span></span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="sm-progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <div class="expense-stats">
+                                    <div class="stat-box">
+                                        <span>SPENT</span>
+                                        <strong class="text-green" id="sm-total-spent">₹0.00</strong>
+                                    </div>
+                                    <div class="stat-box">
+                                        <span>LEFT</span>
+                                        <strong class="text-blue" id="sm-total-left">₹850.00</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-outline" onclick="window.location.href='expensetracker.html'">Add Expense</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForteSync - Student Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h2>ForteSync</h2>
+            </div>
+
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="expensetracker.html" class="nav-item active">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Expense Tracker</span>
+                </a>
+                <a href="timetable.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Timetable & Planner</span>
+                </a>
+                <a href="roadmap.html" class="nav-item">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>AI Roadmap</span>
+                </a>
+                <a href="gpa.html" class="nav-item">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>GPA Calculator</span>
+                </a>
+            </nav>
+
+
+            <button class="btn-primary create-task-btn">
+                <i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Create New Task
+            </button>
+
+            <div class="career-goal-widget mt-auto">
+                <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="goal-info">
+                    <span class="goal-label">Target:</span>
+                    <strong class="goal-title">AI/Machine Learning Engineer</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+<div class="header-right">
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button class="icon-btn" title="View Notifications"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn" id="quick-admin-btn" title="Owner Portal"><i
+                            class="fa-solid fa-shield-halved"></i></button>
+                    <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+
+                    <div class="user-profile" id="edit-profile-btn" title="Edit Profile"
+                        style="cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.2s;">
+                        <div class="user-info">
+                            <span class="user-name">Alex Johnson</span>
+                            <span class="user-role">Junior • Computer Science</span>
+                        </div>
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="avatar user-avatar"
+                            style="border: 2px solid var(--accent-purple);">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scrollable">
+                <section id="view-spendmate" class="view-section active">
+                    <div class="welcome-section"
+                        style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div>
+                            <h1>Expense Tracker Dashboard</h1>
+                            <p>Detailed breakdown of your finances.</p>
+                        </div>
+                        <button class="btn-outline"
+                            style="border-radius: 8px; padding: 8px 16px; height: 40px; margin-bottom: 10px;"><i
+                                class="fa-solid fa-download"></i> Export Report</button>
+                    </div>
+
+                    <!-- SpendMate Overview Cards -->
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 25px;">
+                        <div class="card stat-box hoverable"
+                            style="padding: 20px; border-top: 4px solid var(--accent-blue);">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Total
+                                    Balance</span>
+                                <div class="logo-icon"
+                                    style="width: 35px; height: 35px; background: rgba(92, 104, 246, 0.1); color: var(--accent-blue); font-size: 14px; border-radius: 8px;">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                            </div>
+                            <h2 style="font-size: 28px; margin-bottom: 5px;" id="sm-total-balance">₹1,240.50</h2>
+                            <p id="sm-balance-trend" style="font-size: 12px; color: var(--accent-green);"><i
+                                    class="fa-solid fa-arrow-trend-up"></i> +0.0% from last month</p>
+                        </div>
+                        <div class="card stat-box hoverable"
+                            style="padding: 20px; border-top: 4px solid var(--accent-green);">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Monthly
+                                    Income</span>
+                                <div class="logo-icon"
+                                    style="width: 35px; height: 35px; background: rgba(34, 197, 94, 0.1); color: var(--accent-green); font-size: 14px; border-radius: 8px;">
+                                    <i class="fa-solid fa-arrow-down-long"></i>
+                                </div>
+                            </div>
+                            <h2 style="font-size: 28px; margin-bottom: 5px;" id="sm-total-income">₹1,850.00</h2>
+                            <p id="sm-income-trend" style="font-size: 12px; color: var(--text-muted);">Calculating...</p>
+                        </div>
+                        <div class="card stat-box hoverable"
+                            style="padding: 20px; border-top: 4px solid var(--accent-red);">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Monthly
+                                    Expenses</span>
+                                <div class="logo-icon"
+                                    style="width: 35px; height: 35px; background: rgba(239, 68, 68, 0.1); color: var(--accent-red); font-size: 14px; border-radius: 8px;">
+                                    <i class="fa-solid fa-arrow-up-long"></i>
+                                </div>
+                            </div>
+                            <h2 style="font-size: 28px; margin-bottom: 5px;" id="sm-total-expense">₹609.50</h2>
+                            <p id="sm-expense-trend" style="font-size: 12px; color: var(--accent-red);"><i
+                                    class="fa-solid fa-circle-exclamation"></i> 0% of budget used</p>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 25px; flex-wrap: wrap;">
+                        <!-- Left Column: Add Expense & Breakdown -->
+                        <div style="flex: 1; min-width: 300px;">
+                            <div class="card expense-entry" style="margin-bottom: 25px;">
+                                <h3 style="margin-bottom: 15px; display: flex; align-items: center; gap: 8px;"><i
+                                        class="fa-solid fa-plus-circle" style="color: var(--accent-blue);"></i> Add
+                                    Transaction</h3>
+                                <div style="display: flex; flex-direction: column; gap: 15px;">
+                                    <div style="display: flex; gap: 10px;">
+                                        <select id="expense-type"
+                                            style="padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; flex: 1; font-family: inherit; font-size: 14px; background: white; color: var(--text-primary);">
+                                            <option value="expense">Expense</option>
+                                            <option value="income">Income</option>
+                                        </select>
+                                        <select id="expense-category"
+                                            style="padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; flex: 2; font-family: inherit; font-size: 14px; background: white; color: var(--text-primary);">
+                                            <option value="food">Food & Dining</option>
+                                            <option value="education">Education</option>
+                                            <option value="entertainment">Entertainment</option>
+                                            <option value="shopping">Shopping</option>
+                                            <option value="utilities">Bills & Utilities</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <input type="text" id="expense-name" placeholder="Transaction description..."
+                                        style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit;">
+                                    <div style="display: flex; gap: 10px;">
+                                        <div style="position: relative; flex: 1;">
+                                            <i class="fa-solid fa-dollar-sign"
+                                                style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"></i>
+                                            <input type="number" id="expense-amount" placeholder="0.00"
+                                                style="width: 100%; padding: 12px 12px 12px 35px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit;">
+                                        </div>
+                                        <input type="date" id="expense-date"
+                                            style="padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-family: inherit; color: var(--text-primary); flex: 1;">
+                                    </div>
+                                    <button id="add-expense-btn" class="btn-primary"
+                                        style="padding: 12px; border-radius: 8px; font-weight: 600; cursor:pointer; width: 100%;">Add
+                                        Transaction</button>
+                                </div>
+                            </div>
+
+                            <div class="card budget-breakdown">
+                                <h3 style="margin-bottom: 20px; display: flex; align-items: center; gap: 8px;"><i
+                                        class="fa-solid fa-chart-pie" style="color: var(--accent-purple);"></i> Spending
+                                    by Category</h3>
+                                <div id="category-breakdown-container"
+                                    style="display: flex; flex-direction: column; gap: 15px;">
+                                    <!-- Dynamically populated by script.js -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Transactions List -->
+                        <div class="full-expense-tracker card" id="full-expense-list"
+                            style="flex: 2; min-width: 400px;">
+                            <div
+                                style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <h3 style="display: flex; align-items: center; gap: 8px;"><i
+                                            class="fa-solid fa-list-ul" style="color: var(--accent-green);"></i> Recent
+                                        Transactions</h3>
+                                </div>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                    <div style="position:relative; flex:2; min-width:150px;">
+                                        <i class="fa-solid fa-magnifying-glass"
+                                            style="position:absolute; left:10px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:12px;"></i>
+                                        <input type="text" id="txn-search" placeholder="Search by name..."
+                                            style="width:100%; padding:7px 10px 7px 30px; border:1px solid var(--border-color); border-radius:6px; font-size:12px; font-family:inherit; background:#f8fafc; color:var(--text-primary);">
+                                    </div>
+                                    <input type="date" id="txn-date-filter" title="Filter by date"
+                                        style="padding:6px 10px; border:1px solid var(--border-color); border-radius:6px; font-size:12px; font-family:inherit; background:#f8fafc; color:var(--text-primary);">
+                                    <select id="txn-type-filter"
+                                        style="padding:6px 10px; border:1px solid var(--border-color); border-radius:6px; font-size:12px; background:#f8fafc; color:var(--text-primary);">
+                                        <option value="all">All Types</option>
+                                        <option value="expense">Expenses Only</option>
+                                        <option value="income">Income Only</option>
+                                    </select>
+                                    <select id="expense-time-filter"
+                                        style="padding:6px 10px; border:1px solid var(--border-color); border-radius:6px; font-size:12px; background:#f8fafc; color:var(--text-primary);">
+                                        <option value="all">All Time</option>
+                                        <option value="this">This Month</option>
+                                        <option value="last">Last Month</option>
+                                    </select>
+                                    <button id="txn-clear-filters" title="Clear All Filters"
+                                        style="padding:6px 12px; border:1px solid var(--border-color); border-radius:6px; font-size:11px; background:#f8fafc; color:var(--text-secondary); cursor:pointer; font-family:inherit;">
+                                        <i class="fa-solid fa-rotate-left" style="margin-right:3px;"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="transactions-container" style="display: flex; flex-direction: column; gap: 12px;">
+                                <!-- Transactions are dynamically loaded from localStorage by script.js -->
+                            </div>
+
+                            <button id="load-more-btn" class="btn-outline"
+                                style="width: 100%; margin-top: 15px; border-radius: 8px; padding: 10px;">Load
+                                More</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

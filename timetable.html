@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable & Planner - ForteSync</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="timetable.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h2>ForteSync</h2>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="expensetracker.html" class="nav-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Expense Tracker</span>
+                </a>
+                <a href="timetable.html" class="nav-item active">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Timetable & Planner</span>
+                </a>
+                <a href="roadmap.html" class="nav-item">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>AI Roadmap</span>
+                </a>
+                <a href="gpa.html" class="nav-item">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>GPA Calculator</span>
+                </a>
+            </nav>
+
+            <button class="btn-primary create-task-btn">
+                <i class="fa-solid fa-plus" style="margin-right: 8px;"></i> Create New Task
+            </button>
+
+            <div class="career-goal-widget mt-auto">
+                <div class="icon-box"><i class="fa-solid fa-bullseye"></i></div>
+                <div class="goal-info">
+                    <span class="goal-label">Target:</span>
+                    <strong class="goal-title">AI/Machine Learning Engineer</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-right">
+                    <button class="icon-btn" id="theme-toggle" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button class="icon-btn" title="View Notifications"><i class="fa-solid fa-bell"></i></button>
+                    <button class="icon-btn" id="quick-admin-btn" title="Owner Portal"><i
+                            class="fa-solid fa-shield-halved"></i></button>
+                    <button class="icon-btn" title="Settings"><i class="fa-solid fa-gear"></i></button>
+
+                    <div class="user-profile" id="edit-profile-btn" title="Edit Profile"
+                        style="cursor: pointer; padding: 4px 8px; border-radius: 8px; transition: background 0.2s;">
+                        <div class="user-info">
+                            <span class="user-name">Alex Johnson</span>
+                            <span class="user-role">Junior • Computer Science</span>
+                        </div>
+                        <img src="https://i.pravatar.cc/150?img=11" alt="Profile" class="avatar user-avatar"
+                            style="border: 2px solid var(--accent-purple);">
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-scrollable">
+                <section class="view-section active" style="padding: 24px;">
+                    <div class="welcome-section" style="margin-bottom: 24px;">
+                        <div>
+                            <h1>Timetable & Planner</h1>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Your weekly class schedule, pending work, and everything coming up — all in one place.</p>
+                        </div>
+                    </div>
+
+                    <div class="tt-view">
+
+                        <!-- ===================== UPCOMING STRIP ===================== -->
+                        <div class="tt-section">
+                            <div class="tt-section-header">
+                                <h2><i class="fa-solid fa-bolt" style="color:var(--accent-yellow);"></i> Coming Up</h2>
+                            </div>
+                            <div id="tt-upcoming-strip" class="tt-upcoming-strip"></div>
+                        </div>
+
+                        <!-- ===================== WEEKLY TIMETABLE ===================== -->
+                        <div class="tt-section">
+                            <div class="tt-section-header">
+                                <h2><i class="fa-solid fa-table-cells" style="color:var(--accent-blue);"></i> Weekly Class Timetable</h2>
+                                <button id="tt-add-class-btn" class="btn-primary" style="width:auto; padding:10px 20px; font-size:13px;">
+                                    <i class="fa-solid fa-plus"></i> Add Class
+                                </button>
+                            </div>
+                            <div class="card tt-timetable-wrap">
+                                <table class="tt-grid">
+                                    <thead>
+                                        <tr>
+                                            <th class="tt-time-col"></th>
+                                            <th>Mon</th>
+                                            <th>Tue</th>
+                                            <th>Wed</th>
+                                            <th>Thu</th>
+                                            <th>Fri</th>
+                                            <th>Sat</th>
+                                            <th>Sun</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tt-grid-body">
+                                        <!-- Populated by timetable.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- ===================== PLANNER + CALENDAR ===================== -->
+                        <div class="tt-section">
+                            <div class="tt-two-col">
+
+                                <!-- Pending Work -->
+                                <div class="card">
+                                    <div class="widget-header">
+                                        <div class="widget-title"><i class="fa-solid fa-list-check" style="color:var(--accent-red);"></i> Pending Work & Due Dates</div>
+                                    </div>
+
+                                    <div class="tt-add-form">
+                                        <input type="text" id="tt-task-title" placeholder="e.g. Prepare for DBMS test" class="tt-full">
+                                        <input type="date" id="tt-task-date" title="Due date">
+                                        <select id="tt-task-type">
+                                            <option value="Assignment">Assignment</option>
+                                            <option value="Test">Test / Exam</option>
+                                            <option value="Project">Project</option>
+                                            <option value="Reading">Reading</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                        <input type="time" id="tt-task-time" title="Due time (optional)">
+                                        <textarea id="tt-task-notes" placeholder="Notes (optional)..."></textarea>
+                                        <button id="tt-add-task-btn" class="btn-primary tt-full">
+                                            <i class="fa-solid fa-plus"></i> Add to Pending Work
+                                        </button>
+                                    </div>
+
+                                    <div id="tt-task-list" class="tt-task-list" style="margin-top: 18px;"></div>
+                                </div>
+
+                                <!-- Calendar -->
+                                <div class="tt-cal-card">
+                                    <div class="tt-cal-header">
+                                        <button id="tt-cal-prev" class="tt-cal-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                                        <h3 id="tt-cal-month-label">Month Year</h3>
+                                        <button id="tt-cal-next" class="tt-cal-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                                    </div>
+                                    <div class="tt-cal-grid" id="tt-cal-dow-row">
+                                        <div class="tt-cal-dow">Mo</div>
+                                        <div class="tt-cal-dow">Tu</div>
+                                        <div class="tt-cal-dow">We</div>
+                                        <div class="tt-cal-dow">Th</div>
+                                        <div class="tt-cal-dow">Fr</div>
+                                        <div class="tt-cal-dow">Sa</div>
+                                        <div class="tt-cal-dow">Su</div>
+                                    </div>
+                                    <div class="tt-cal-grid" id="tt-cal-days" style="margin-top:4px;"></div>
+
+                                    <div class="tt-agenda">
+                                        <h4 id="tt-agenda-title">Today's Agenda</h4>
+                                        <div id="tt-agenda-list"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================== ADD CLASS MODAL ===================== -->
+    <div id="tt-class-modal" class="tt-modal-overlay">
+        <div class="tt-modal-box">
+            <button class="tt-modal-close" id="tt-class-modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <h3><i class="fa-solid fa-chalkboard" style="color:var(--accent-blue); margin-right:8px;"></i>Add Class</h3>
+
+            <div class="tt-modal-field">
+                <label for="tt-class-subject">Subject</label>
+                <input type="text" id="tt-class-subject" placeholder="e.g. Operating Systems">
+            </div>
+
+            <div class="tt-modal-field">
+                <label for="tt-class-day">Day</label>
+                <select id="tt-class-day">
+                    <option value="0">Monday</option>
+                    <option value="1">Tuesday</option>
+                    <option value="2">Wednesday</option>
+                    <option value="3">Thursday</option>
+                    <option value="4">Friday</option>
+                    <option value="5">Saturday</option>
+                    <option value="6">Sunday</option>
+                </select>
+            </div>
+
+            <div class="tt-modal-row">
+                <div class="tt-modal-field">
+                    <label for="tt-class-start">Start Time</label>
+                    <input type="time" id="tt-class-start" value="09:00">
+                </div>
+                <div class="tt-modal-field">
+                    <label for="tt-class-end">End Time (optional)</label>
+                    <input type="time" id="tt-class-end">
+                </div>
+            </div>
+
+            <div class="tt-modal-field">
+                <label for="tt-class-room">Room / Notes (optional)</label>
+                <input type="text" id="tt-class-room" placeholder="e.g. Room 204">
+            </div>
+
+            <div class="tt-modal-field">
+                <label>Color</label>
+                <div class="tt-color-swatches" id="tt-color-swatches">
+                    <div class="tt-color-swatch tt-selected" style="background:#8b5cf6;" data-color="#8b5cf6"></div>
+                    <div class="tt-color-swatch" style="background:#3b82f6;" data-color="#3b82f6"></div>
+                    <div class="tt-color-swatch" style="background:#10b981;" data-color="#10b981"></div>
+                    <div class="tt-color-swatch" style="background:#f59e0b;" data-color="#f59e0b"></div>
+                    <div class="tt-color-swatch" style="background:#ef4444;" data-color="#ef4444"></div>
+                    <div class="tt-color-swatch" style="background:#ec4899;" data-color="#ec4899"></div>
+                </div>
+            </div>
+
+            <div class="tt-modal-actions">
+                <button id="tt-save-class-btn" class="btn-primary">Save Class</button>
+                <button id="tt-cancel-class-btn" class="btn-outline">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="timetable.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ForteSync</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+    <div class="auth-wrapper">
+        <div class="auth-card glass-panel">
+            <div class="auth-header">
+                <div class="logo-icon"><i class="fa-solid fa-rocket"></i></div>
+                <h2>ForteSync</h2>
+                <p id="auth-subtitle">Welcome back! Please login to your account.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="student@university.edu" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="auth-options">
+                    <label class="remember-me">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Login</button>
+                <div id="login-error" class="auth-error"></div>
+                <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-signup">Sign up</a></p>
+                <p class="auth-switch" style="margin-top: 30px;"><a href="#" id="switch-to-admin" style="font-size: 11px; color: var(--text-muted);"><i class="fa-solid fa-shield-halved"></i> Owner Portal</a></p>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="auth-form">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="signup-name" placeholder="Alex Johnson" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="student@university.edu" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-target">Career Goal</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <input type="text" id="signup-target" placeholder="e.g. AI Engineer" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signup-confirm" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-submit">Create Account</button>
+                <div id="signup-error" class="auth-error"></div>
+                <div id="signup-success" class="auth-success"></div>
+                <p class="auth-switch">Already have an account? <a href="#" id="switch-to-login">Login here</a></p>
+            </form>
+
+            <!-- Admin Form -->
+            <form id="admin-form" class="auth-form">
+                <div class="input-group">
+                    <label for="admin-email">Admin Email (Owner)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <input type="email" id="admin-email" value="admin@fortesync.com" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="admin-password">Secure Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="admin-password" placeholder="admin@123" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-submit" style="background: linear-gradient(135deg, #1e293b, #0f172a); box-shadow: 0 4px 12px rgba(15,23,42,0.4);">Access Owner Dashboard</button>
+                <div id="admin-error" class="auth-error"></div>
+                <p class="auth-switch">Return to <a href="#" id="switch-admin-to-login">User Login</a></p>
+            </form>
+        </div>
+    </div>
+    
+    <script src="login.js"></script>
+</body>
+</html>

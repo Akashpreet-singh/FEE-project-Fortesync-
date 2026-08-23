@@ -1,0 +1,127 @@
+/* gpa-theme.css - Premium Dark Academia Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+.gpa-dark-academia {
+    /* Override global variables for a deeply dark, rich palette only for the GPA section */
+    --bg-app: #0f172a; /* Slate 900 */
+    --bg-card: rgba(30, 41, 59, 0.4); /* Glassmorphic Slate 800 */
+    --text-primary: #fdfbf7; /* Cream */
+    --text-secondary: #cbd5e1; /* Slate 300 */
+    --text-muted: #94a3b8; /* Slate 400 */
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-blue: #0ea5e9; /* Vibrant Electric Blue */
+    --accent-purple: #d4af37; /* Brushed Gold */
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+    --hover-bg: rgba(212, 175, 55, 0.1); /* Gold tint on hover */
+    
+    font-family: 'Inter', sans-serif !important;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    min-height: calc(100vh - 80px); /* Fill the remaining screen height */
+    margin: 0;
+    width: 100%;
+}
+
+.gpa-dark-academia h1,
+.gpa-dark-academia h2,
+.gpa-dark-academia h3,
+.gpa-dark-academia h4 {
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Typography contrast */
+.gpa-dark-academia .welcome-section h1 {
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fdfbf7 !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Glassmorphism Inputs */
+.gpa-dark-academia input[type="text"],
+.gpa-dark-academia input[type="number"],
+.gpa-dark-academia select {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #fdfbf7 !important;
+    font-weight: 300 !important;
+    backdrop-filter: blur(5px);
+}
+.gpa-dark-academia input::placeholder {
+    color: #64748b !important;
+}
+.gpa-dark-academia select option {
+    background: #1e293b; /* Dark dropdown background */
+    color: #fdfbf7;
+}
+
+/* Cards */
+.gpa-dark-academia .card {
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* The Glowing CGPA Panel */
+.gpa-dark-academia .gpa-summary-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a) !important;
+    border: 1px solid #d4af37 !important;
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(212, 175, 55, 0.05) !important;
+    border-radius: 20px;
+}
+.gpa-dark-academia .gpa-summary-card h3 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #d4af37 !important;
+}
+.gpa-dark-academia #final-cgpa {
+    font-size: 72px !important;
+    font-weight: 800;
+    color: #fdfbf7 !important;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 0 10px rgba(212, 175, 55, 0.2);
+    margin: 10px 0;
+}
+
+/* Buttons */
+.gpa-dark-academia .btn-primary {
+    background: #d4af37 !important;
+    color: #020617 !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s ease;
+}
+.gpa-dark-academia .btn-primary:hover {
+    background: #fce68a !important;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    transform: translateY(-2px);
+}
+
+.gpa-dark-academia .add-course-btn {
+    border: 1px dashed rgba(212, 175, 55, 0.5) !important;
+    color: #d4af37 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+.gpa-dark-academia .add-course-btn:hover {
+    background: rgba(212, 175, 55, 0.1) !important;
+    border-color: #d4af37 !important;
+}
+
+/* Row dividers */
+.gpa-dark-academia .gpa-table-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Semester Options Menu */
+.sem-options-menu button:hover {
+    background: rgba(255,255,255,0.05) !important;
+}

@@ -1,0 +1,554 @@
+/* timetable.css - Weekly Timetable & Planner page
+   Uses the same CSS variables as the rest of ForteSync so it matches
+   light/dark theme automatically. */
+
+.tt-view { animation: tt-fade-in 0.35s ease-out; }
+
+@keyframes tt-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.tt-section {
+    margin-bottom: 28px;
+}
+
+.tt-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.tt-section-header h2 {
+    font-size: 18px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- Upcoming strip ---------- */
+.tt-upcoming-strip {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.tt-upcoming-strip::-webkit-scrollbar { height: 6px; }
+.tt-upcoming-strip::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+.tt-upcoming-card {
+    flex: 0 0 220px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--card-shadow);
+    border-left: 4px solid var(--accent-blue);
+}
+
+.tt-upcoming-card.tt-overdue { border-left-color: var(--accent-red); }
+.tt-upcoming-card.tt-today { border-left-color: var(--accent-red); }
+.tt-upcoming-card.tt-soon { border-left-color: var(--accent-yellow); }
+.tt-upcoming-card.tt-class { border-left-color: var(--accent-purple); }
+
+.tt-upcoming-type {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.tt-upcoming-card h4 {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.tt-upcoming-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.tt-empty-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 10px 0;
+}
+
+/* ---------- Weekly timetable grid ---------- */
+.tt-timetable-wrap {
+    overflow-x: auto;
+}
+
+.tt-grid {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 6px;
+}
+
+.tt-grid th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 6px;
+    text-align: center;
+}
+
+.tt-grid th.tt-time-col {
+    width: 80px;
+}
+
+.tt-time-cell {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-align: right;
+    padding-right: 10px;
+    white-space: nowrap;
+    vertical-align: top;
+    padding-top: 10px;
+}
+
+.tt-day-cell {
+    background: var(--bg-app);
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    min-height: 54px;
+    vertical-align: top;
+    padding: 4px;
+}
+
+.tt-day-cell.tt-is-today {
+    border-color: var(--accent-purple);
+    background: rgba(139, 92, 246, 0.05);
+}
+
+.tt-class-chip {
+    border-radius: 8px;
+    padding: 6px 8px;
+    margin-bottom: 4px;
+    color: white;
+    font-size: 12px;
+    position: relative;
+    cursor: default;
+}
+
+.tt-class-chip strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.tt-class-chip span {
+    display: block;
+    font-size: 10.5px;
+    opacity: 0.9;
+}
+
+.tt-class-chip .tt-chip-delete {
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: white;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    font-size: 9px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.tt-class-chip:hover .tt-chip-delete {
+    display: flex;
+}
+
+/* ---------- Two column layout: planner + calendar ---------- */
+.tt-two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .tt-two-col { grid-template-columns: 1fr; }
+}
+
+/* ---------- Add work form ---------- */
+.tt-add-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tt-add-form input,
+.tt-add-form select,
+.tt-add-form textarea {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tt-add-form textarea {
+    grid-column: 1 / -1;
+    resize: vertical;
+    min-height: 44px;
+}
+
+.tt-add-form .tt-full { grid-column: 1 / -1; }
+
+/* ---------- Pending work list ---------- */
+.tt-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tt-task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.tt-task-item.tt-done {
+    opacity: 0.55;
+}
+
+.tt-task-item.tt-done h4 {
+    text-decoration: line-through;
+}
+
+.tt-task-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+    accent-color: var(--accent-green);
+    flex-shrink: 0;
+}
+
+.tt-task-body { flex: 1; min-width: 0; }
+
+.tt-task-body h4 {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.tt-task-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.tt-task-notes {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.tt-due-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.tt-due-badge.overdue { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+.tt-due-badge.today { background: rgba(239,68,68,0.12); color: var(--accent-red); }
+.tt-due-badge.soon { background: rgba(245,158,11,0.12); color: var(--accent-yellow); }
+.tt-due-badge.later { background: rgba(16,185,129,0.12); color: var(--accent-green); }
+.tt-due-badge.done-badge { background: rgba(148,163,184,0.15); color: var(--text-muted); }
+
+.tt-type-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: rgba(59,130,246,0.1);
+    color: var(--accent-blue);
+}
+
+.tt-task-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.tt-icon-action {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 4px;
+}
+
+.tt-icon-action:hover { color: var(--accent-red); }
+
+.tt-goal-btn {
+    background: none;
+    border: 1px solid var(--accent-purple);
+    color: var(--accent-purple);
+    border-radius: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tt-goal-btn:hover {
+    background: var(--accent-purple);
+    color: white;
+}
+
+/* ---------- Calendar ---------- */
+.tt-cal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.tt-cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.tt-cal-header h3 {
+    font-size: 15px;
+    color: var(--text-primary);
+}
+
+.tt-cal-nav-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tt-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.tt-cal-dow {
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.tt-cal-day {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    cursor: pointer;
+    background: var(--bg-app);
+    border: 1px solid transparent;
+    gap: 3px;
+}
+
+.tt-cal-day:hover {
+    border-color: var(--accent-purple);
+}
+
+.tt-cal-day.tt-empty {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+.tt-cal-day.tt-cal-today {
+    border-color: var(--accent-purple);
+    font-weight: 800;
+    color: var(--accent-purple);
+}
+
+.tt-cal-day.tt-cal-selected {
+    background: var(--accent-purple);
+    color: white;
+}
+
+.tt-cal-dots {
+    display: flex;
+    gap: 2px;
+}
+
+.tt-cal-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.tt-agenda {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.tt-agenda h4 {
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.tt-agenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    padding: 6px 0;
+}
+
+.tt-agenda-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* ---------- Modal (Add class) ---------- */
+.tt-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+}
+
+.tt-modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 26px;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.tt-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.tt-modal-box h3 {
+    font-size: 17px;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+}
+
+.tt-modal-field {
+    margin-bottom: 12px;
+}
+
+.tt-modal-field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.tt-modal-field input,
+.tt-modal-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tt-modal-row {
+    display: flex;
+    gap: 10px;
+}
+
+.tt-modal-row .tt-modal-field { flex: 1; }
+
+.tt-color-swatches {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tt-color-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.tt-color-swatch.tt-selected {
+    border-color: var(--text-primary);
+}
+
+.tt-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
